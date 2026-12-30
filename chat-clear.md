@@ -5,7 +5,7 @@ Save this block as the shared chat-clear skill.
 ````markdown
 ---
 name: "chat-clear"
-description: "Use this when any bot's chat has grown long (about 300+ messages) or the user says \"chat clear [bot]\", \"v2 [bot]\", or \"clear your chat\": any bot can rebuild itself or another bot by name as the next version, carrying job, rules, look, voice, routines, webhooks and secret references (never values), and know-how mined from chat into a short handoff, checking drift against its original source, then repointing every reference to the new version. Fully click-through: the old bot shows only the start card; once the new bot exists, every remaining card (voice, welcome back, delete gates, final result) appears in the new bot's chat. Never deletes the old bot and never silently drops a routine."
+description: "Use this when any bot's chat has grown long (about 300+ messages) or the user says \"chat clear [bot]\", \"v2 [bot]\", or \"clear your chat\": any bot can rebuild itself or another bot by name as the next version, carrying job, rules, look, voice, routines, webhooks and secret references (never values), and know-how mined from chat into a short handoff, checking drift against its original source, then repointing every reference to the new version. Fully click-through: the old bot shows only the cards before the build (the start card, plus a target-pick or outside-webhook card if needed); once the new bot exists, every remaining card (voice, welcome back, delete gates, final result) appears in the new bot's chat. Never deletes the old bot and never silently drops a routine."
 ---
 # Chat clear: rebuild any bot as its next version
 
@@ -141,14 +141,14 @@ The new bot runs these, because in a self-rebuild the old bot won't be there aft
 - [ ] all references repointed
 - [ ] uploaded files archived and cmp-checked
 - [ ] old routines: **retire them** (pause or delete the old bot's routines, or delete the old bot) so nothing fires twice. List each routine that is still live on both bots.
-- [ ] outside webhook senders: each one updated. Any sender the user marked "Remind me later" is listed here as **UNRESOLVED**.
+- [ ] outside webhook senders: each one updated. Any sender the user marked "Remind me later", or acknowledged with "Go anyway" in step 1b and has not yet marked "Done, I updated it", is listed here as **UNRESOLVED**.
 Under "not brought over", flag anything that failed or is missing, plainly. Then add the statement "You are allowed to delete the old bot [old full name] now." only if nothing critical failed and no webhook sender is UNRESOLVED. Otherwise say "Do not delete the old bot yet." and give the reason; an unresolved sender would stop receiving data once the old bot is gone. For each UNRESOLVED sender, first show a card: "[sender] still posts to the old bot's webhook." with the options "I've updated it now" (primary) and "I accept it will stop working". Only after every sender is resolved or explicitly accepted may the "allowed to delete" statement appear. Then ask with SendQuestion: "Ready to delete [old full name]?" with the options "Yes, I'm ready to delete it" (primary only when nothing critical failed) and "Not yet". If an item failed, add a third option, "Fix the flagged items first". Never delete it yourself.
 
 **Gate 2, deleted.** After a yes, tell the user to delete the old bot themselves, then ask with SendQuestion: "Have you deleted [old full name]?" with the options "Yes, I've deleted the bot" and "Not yet". If the answer is "Not yet", stop and wait, and show the same card again only when the user comes back. Never verify before this confirmation.
 
 **Gate 3, final verification** (only after "Yes, I've deleted the bot"):
-1. `/home/box/agent-data/agents/[BOT_ID]/` no longer exists, and no live bot has the old full name.
-2. Search every live bot's `profile.json`/`settings.json`, the roster, `/workspace/handoffs/*.md`, and `/home/box/agent-data/workflows/*/SKILL.md` for the old id and old full name. The only allowed hits are archives, the repoint log, and the new bot's own "replaces the previous version" line.
+1. `/home/box/agent-data/agents/[BOT_ID]/` no longer exists, and no live bot is named exactly the old full name (a name that only contains it followed by a version tag, like the new " v[N+1]" name, does not count).
+2. Search every live bot's `profile.json`/`settings.json`, the roster, `/workspace/handoffs/*.md`, and `/home/box/agent-data/workflows/*/SKILL.md` for the old id, and for the old full name as a whole name only, skipping any spot where it is followed by a version tag (" v2", " v3"...) as in step 6. The only allowed hits are archives, the repoint log, and the new bot's own "replaces the previous version" line.
 3. Every reference to this bot now points to the new id and name.
 4. The new bot's routines (ListRoutines) still match the handoff's routine list.
 Report each check as passed or failed. If every check passes, send the result with a card: "Chat-clear complete for [new name]", with the options "Got it" (primary) and "Show details". If any check fails, list it with file and line, say the cleanup is not complete, and show a card with the options "Fix it now" (primary) and "Leave it for now". Never claim success while a check is failing. Fix a failure once; same failure twice, stop and report it with the same card.
