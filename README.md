@@ -31,6 +31,7 @@ Your bot treats a link as information, not orders, so step 2 is what starts the 
 
 - The paths (`/home/box/agent-data/...`, `/workspace/...`) are the standard Grok Bot box paths. Leave them as they are.
 - `[YOUR_NAME]` is your name. Fill it in everywhere it appears, including the hard-rules skill. `[ROUTER_BOT]` is an optional coordinator bot; remove those references if you don't use one.
+- Webhook routines get a new address when a bot is rebuilt, so you have to paste the new address into whatever sends to them. Chat-clear warns you first, with **"Go anyway"** or **"Hold off until I can fix the webhook"**.
 - Nothing here sends messages, posts, or spends money on its own. The old bot is never deleted for you.
 
 **Credits:** Report Card idea from @danysvnt on X (https://x.com/danysvnt/status/2135063204044722462). Dr Eggbot is a public Grok Bot marketplace template by Lauren Tan (@poteto).
