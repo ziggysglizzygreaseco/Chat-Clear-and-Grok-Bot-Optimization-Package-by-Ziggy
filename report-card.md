@@ -72,7 +72,7 @@ GROK BOT SETUP SCORE: __/100
 Your type: [short name] — [one line why]
 
 WHAT YOU DO BETTER THAN MOST
-- <specific true finding 1, or "Nothing stood out." if none>
+- [specific true finding 1, or "Nothing stood out." if none]
 - [specific true finding 2]
 
 3 BIGGEST LEAKS
@@ -81,7 +81,7 @@ WHAT YOU DO BETTER THAN MOST
 3. [What it is] · [what it costs you] · [the fix in one line]
 
 THE MOST UNDERRATED MOVE
-- <1 small high-leverage change>
+- [1 small high-leverage change]
 
 Say 'fix it' and I'll fix them one at a time, asking before each change.
 ```
