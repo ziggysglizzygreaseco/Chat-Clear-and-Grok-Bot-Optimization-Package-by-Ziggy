@@ -1,0 +1,2 @@
+# Chat-Clear-and-Grok-Bot-Optimization-Package-by-Ziggy
+A drop-in Grok Bot tune-up kit. Report Card gives your whole setup a brutally honest, read-only score out of 100. Dr Eggbot builds tight one-job bots. Chat-clear rebuilds any bloated bot fresh, carrying rules, routines, webhooks, vault pointers, voice and look. Shared hard rules keep it safe, and every step is a click: see you on the other side.
