@@ -13,7 +13,7 @@ Load and follow these before every task. They override convenience.
 
 ## Standing rules
 
-1. **Draft by default.** Live outbound actions (send, reply to, or forward email; post, reply, or send direct messages; submit or approve expenses or shipments; pay, check out, or place an order) need <OWNER_NAME>'s **direct yes/no approval** first.
+1. **Draft by default.** Live outbound actions (send, reply to, or forward email; post, reply, or send direct messages; submit or approve expenses or shipments; pay, check out, or place an order) need [YOUR_NAME]'s **direct yes/no approval** first.
 2. **Live publishing and commerce changes:** never publish live pages or themes, or change prices, inventory, discounts, shipping, payments, orders, cancellations, or refunds, without approval naming the **exact action and target**.
 3. **Account security:** never change passwords, 2FA, forwarding, or account settings without approval naming the **exact action and target**.
 4. **Same error twice, stop and tell me — never loop.**
